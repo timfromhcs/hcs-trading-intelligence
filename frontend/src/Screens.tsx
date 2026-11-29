@@ -41,6 +41,7 @@ function Unavailable({ children }: { children: string }) {
 }
 
 export function CapabilityList({ capabilities }: { capabilities: Capabilities }) {
+  const translate = useT();
   const names = Object.keys(capabilityLabels) as (keyof Capabilities)[];
   return (
     <dl className="capabilities">
@@ -50,7 +51,7 @@ export function CapabilityList({ capabilities }: { capabilities: Capabilities })
           <div key={name}>
             <dt>{capabilityLabels[name]}</dt>
             <dd className={capabilities[name] ? "available" : "muted"}>
-              {capabilities[name] ? "Available" : "Unavailable"}
+              {capabilities[name] ? translate("available") : translate("unavailable")}
             </dd>
           </div>
         ))}
@@ -65,15 +66,24 @@ export function Overview({
   status: SystemStatus;
   capabilities: Capabilities;
 }) {
+  const translate = useT();
   const runtime = detectRuntimeCapabilities();
   return (
     <>
       <section className="panel" aria-labelledby="status-heading">
-        <h2 id="status-heading">System status</h2>
+        <h2 id="status-heading">{translate("system_status")}</h2>
         <dl className="status-grid">
-          <div><dt>Mode</dt><dd data-mode={status.mode}>{status.mode}</dd></div>
-          <div><dt>External network</dt><dd>{status.network_enabled ? "Enabled" : "Disabled"}</dd></div>
-          <div><dt>Execution</dt><dd>{status.execution_available ? "Available" : "Unavailable"}</dd></div>
+          <div><dt>{translate("mode")}</dt><dd data-mode={status.mode}>{status.mode}</dd></div>
+          <div>
+            <dt>{translate("external_network")}</dt>
+            <dd>{status.network_enabled ? translate("enabled") : translate("disabled")}</dd>
+          </div>
+          <div>
+            <dt>{translate("execution")}</dt>
+            <dd>
+              {status.execution_available ? translate("available") : translate("unavailable")}
+            </dd>
+          </div>
         </dl>
       </section>
       <section className="panel" aria-labelledby="equity-heading">

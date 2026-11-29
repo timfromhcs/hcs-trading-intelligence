@@ -74,6 +74,20 @@ blocker.
   attests the single-file executables, publish the release, confirm Vercel
   production deployment and update README/plan status.
 
+## External agent / Dependabot triage and communication
+
+Communication channel: PR comments on the affected pull request. We leave an
+explicit, machine-readable note (`Triage:`) with the superseding PR number;
+this is visible to the other agent, Dependabot and human reviewers.
+
+- PR #4 (`claude/wave-plan-2026-11`) was already merged and integrated.
+- PR #14 (frontend minor group: vitest, user-event) had green checks but was
+  based on an older `main`; the equivalent updates are applied on current
+  `main` instead of merging stale lockfile conflicts.
+- PR #3 (TypeScript 7) remains blocked by failing verify jobs and is commented
+  as such; no weakening of the typecheck gate.
+- Open PRs are reviewed at each loop pass; nothing is merged on a red gate.
+
 ## Blocked (owner: operator, unchanged)
 
 Testnet keys/rehearsals, real venue evidence, independent security review,

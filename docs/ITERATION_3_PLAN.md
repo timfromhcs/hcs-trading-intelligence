@@ -92,8 +92,9 @@ runs gates and merges. No agent merges its own PR.
 - PR #39 (second agent) localized the stale-market banner; reviewed and merged.
 - PR #40 (second agent) localized the Overview system-status labels; reviewed
   and merged.
+- PR #42 (second agent) localized the Browser runtime panel; reviewed and merged.
 - Active assignment: issue #37 now asks the second agent to localize the
-  Browser runtime panel, scoped to Screens/i18n/tests only.
+  Overview capability labels, scoped to Screens/i18n/tests only.
 - Open PRs are checked every loop pass; nothing merges on a red gate.
 
 ## Blocked (owner: operator, unchanged)

@@ -74,6 +74,25 @@ blocker.
   attests the single-file executables, publish the release, confirm Vercel
   production deployment and update README/plan status.
 
+## External agent / Dependabot triage and communication
+
+The communication channel is [issue #37](https://github.com/timfromhcs/hcs-trading-intelligence/issues/37)
+plus `Triage:` / `Agent task:` / `Agent result:` PR comments on the affected
+pull request, visible to the other agent, Dependabot and human reviewers. The
+second agent takes one small scoped PR at a time; the main integrator reviews,
+runs gates and merges. No agent merges its own PR.
+
+- PR #4 (`claude/wave-plan-2026-11`) was merged and integrated earlier.
+- PR #14 (frontend minor group: vitest, user-event) was merged into `main`;
+  the redundant rebase PR #34 was closed with a `Triage:` comment.
+- PR #35 (`kilo/balanced-canvas-j6x`, other agent) added the stale-market alert
+  banner; reviewed, all gates green, merged into `main`.
+- PR #3 (TypeScript 7) remains blocked by failing verify jobs and is commented
+  as such; no typecheck gate was weakened.
+- Active assignment: issue #37 asks the second agent for German stale-banner
+  strings plus one locale test, scoped to DataSources/i18n/tests only.
+- Open PRs are checked every loop pass; nothing merges on a red gate.
+
 ## Blocked (owner: operator, unchanged)
 
 Testnet keys/rehearsals, real venue evidence, independent security review,

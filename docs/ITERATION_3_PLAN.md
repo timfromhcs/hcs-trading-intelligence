@@ -62,7 +62,12 @@ browser inference can authorize an order; the capability panel stays information
   browser model is bundled and that no inference path authorizes an order.
 - Tests already cover capability detection and the explicit notice.
 
-## I3.4 Release loop
+## I3.4 Release loop — DONE
+
+`v1.1.0-rc.6` was built and published with 16 attested assets; Vercel preview
+reflects the merged commit. Operator evidence remains the only stable-tag
+blocker.
+
 
 - After I3.1/I3.2 merge: bump to `1.1.0-rc.6`, regenerate OpenAPI snapshot,
   run all gates, PR, merge, tag, verify the release workflow builds and

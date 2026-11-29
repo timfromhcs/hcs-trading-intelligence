@@ -30,7 +30,13 @@ documents the explicit `legacy-peer-deps` override for the type-only generator.
 - Acceptance: frontend lint, typecheck, all unit tests, build, full Python
   gates and Vercel deployment green.
 
-## I2.2 German coverage for remaining screens
+## I2.2 German coverage for remaining screens — DONE
+
+A locale context supplies translations to header, overview navigation and
+Settings/Downloads labels; safety-critical strings are translated explicitly
+and reports remain English. A jsdom test switches to `de` and verifies the
+rendered labels.
+
 
 - Extend `frontend/src/i18n.ts` with keys for status labels, panels and safety
   notices used by the Overview, Risk and Settings screens.

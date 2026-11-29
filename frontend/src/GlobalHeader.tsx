@@ -7,7 +7,7 @@ import {
   type RiskStatus,
   type SystemStatus,
 } from "./api";
-import { t, type Locale } from "./i18n";
+import { t, useT, type Locale } from "./i18n";
 
 const modeIcons: Record<Mode, string> = {
   OFFLINE: "○",
@@ -53,6 +53,7 @@ export function GlobalHeader({
   locale?: Locale;
   onLocaleChange?: (locale: Locale) => void;
 }) {
+  const translate = useT();
   const [status, setStatus] = useState<SystemStatus | null>(null);
   const [risk, setRisk] = useState<RiskStatus | null>(null);
   const [unavailable, setUnavailable] = useState(false);
@@ -126,13 +127,13 @@ export function GlobalHeader({
             </label>
           </li>
           <li>
-            Network:{" "}
+            {translate("network")}:{" "}
             <strong>
               {status === null ? "unknown" : status.network_enabled ? "external enabled" : "local only"}
             </strong>
           </li>
           <li>
-            Execution:{" "}
+            {translate("execution")}:{" "}
             <strong className={paused ? "quote-warning" : ""}>
               {paused === null ? "unknown" : paused ? "PAUSED" : "clear"}
             </strong>
@@ -154,14 +155,14 @@ export function GlobalHeader({
             )
           ) : (
             <button type="button" className="btn-action btn-danger" disabled={busy} onClick={() => void toggle(true)}>
-              Kill switch: pause all execution
+              {translate("kill_switch")}
             </button>
           )}
         </div>
       </div>
       {unavailable && (
         <p role="alert" className="header-banner">
-          Local service unavailable. Displayed state may be outdated; do not assume execution is paused or clear.
+          {translate("unavailable_service")}
         </p>
       )}
       {error !== null && <p role="alert" className="header-banner">{error}</p>}

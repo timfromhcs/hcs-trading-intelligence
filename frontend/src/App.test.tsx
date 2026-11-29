@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
@@ -27,6 +27,10 @@ describe("App", () => {
     window.location.hash = "";
   });
 
+  afterEach(() => {
+    window.localStorage.removeItem("hcs.locale");
+  });
+
   it("offers a skip link, landmarks and all eleven screens", async () => {
     stubFetch(routes);
     render(<App />);
@@ -35,6 +39,20 @@ describe("App", () => {
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screens).toHaveLength(11);
     expect(await screen.findByRole("heading", { level: 1, name: "Overview" })).toBeInTheDocument();
+  });
+
+  it("renders German navigation and settings labels when the locale is de", async () => {
+    window.localStorage.setItem("hcs.locale", "de");
+    stubFetch(routes);
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByRole("link", { name: "Übersicht" })).toBeInTheDocument();
+    expect(await screen.findByText(/Modus: Papier \(simuliert\)/)).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Einstellungen" }));
+    expect(
+      (await screen.findAllByRole("heading", { name: "Einstellungen" })).length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Bind-Adresse")).toBeInTheDocument();
   });
 
   it("keeps the header while navigating between screens", async () => {

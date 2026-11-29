@@ -7,7 +7,14 @@ import {
 } from "./api";
 import { MarketChart } from "./CandleChart";
 import { GlobalHeader } from "./GlobalHeader";
-import { readLocale, saveLocale, t, type LabelKey, type Locale } from "./i18n";
+import {
+  LocaleContext,
+  readLocale,
+  saveLocale,
+  t,
+  type LabelKey,
+  type Locale,
+} from "./i18n";
 import { NewsTimeline } from "./NewsTimeline";
 import { OrderPreview } from "./OrderPreview";
 import { PaperPortfolio } from "./PaperPortfolio";
@@ -161,7 +168,7 @@ export function App() {
   }
 
   return (
-    <>
+    <LocaleContext.Provider value={locale}>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <GlobalHeader
         refreshKey={refresh}
@@ -193,6 +200,6 @@ export function App() {
         <h1>{t(locale, screen as LabelKey)}</h1>
         {content}
       </main>
-    </>
+    </LocaleContext.Provider>
   );
 }

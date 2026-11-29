@@ -43,6 +43,14 @@ export const labels = {
     en: "Only navigation and status labels are translated. Reports stay in English.",
     de: "Nur Navigation und Statuslabels sind übersetzt. Berichte bleiben auf Englisch.",
   },
+  stale_market_banner: {
+    en: "Market data is stale or invalid. New orders are blocked until fresh data returns.",
+    de: "Marktdaten sind veraltet oder ungültig. Neue Aufträge sind blockiert, bis frische Daten vorliegen.",
+  },
+  stale_market_sources: {
+    en: "Affected sources:",
+    de: "Betroffene Quellen:",
+  },
 } as const;
 
 export type LabelKey = keyof typeof labels;

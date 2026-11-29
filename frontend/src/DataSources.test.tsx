@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { DataSources } from "./DataSources";
+import { LocaleContext } from "./i18n";
 import { stubFetch } from "./test-utils";
 
 const row = {
@@ -104,5 +105,24 @@ describe("DataSources", () => {
     render(<DataSources />);
     expect(await screen.findByText("kraken")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("shows the German stale-market banner when the locale is de", async () => {
+    stubFetch({
+      "/api/v1/data/sources": {
+        ...body,
+        sources: [{ ...row, source_id: "kraken", kind: "market", quality: "STALE" }],
+      },
+    });
+    render(
+      <LocaleContext.Provider value="de">
+        <DataSources />
+      </LocaleContext.Provider>,
+    );
+    expect(await screen.findByText("kraken")).toBeInTheDocument();
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(/Marktdaten sind veraltet oder ungültig/);
+    expect(alert).toHaveTextContent(/Neue Aufträge sind blockiert/);
+    expect(alert).toHaveTextContent(/Betroffene Quellen/);
   });
 });

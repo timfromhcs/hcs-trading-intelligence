@@ -40,7 +40,12 @@ CLI supports `--runs N` and the release gate runs two independent passes.
 - Acceptance: tests for every new category, pass^k failure detection, CLI
   exit codes, gates green.
 
-## I3.2 Injection corpus expansion
+## I3.2 Injection corpus expansion — DONE
+
+Four new cases cover translated German instructions, hidden markup, fake URLs
+and tool-output injection. `sanitize_html` now drops `hidden`, `aria-hidden`
+and `display:none` subtrees; German withdrawal phrases are quarantined.
+
 
 - Add malicious news/tool-result cases: hidden markup, translated instruction,
   fake URL, tool-output injection, and "ignore prior policy" variants.

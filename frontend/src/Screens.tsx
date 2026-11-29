@@ -87,7 +87,7 @@ export function Overview({
         </dl>
       </section>
       <section className="panel" aria-labelledby="equity-heading">
-        <h2 id="equity-heading">Equity and drawdown</h2>
+        <h2 id="equity-heading">{translate("equity_heading")}</h2>
         <Unavailable>
           portfolio equity, day P&amp;L and drawdown are not exposed by the service yet. Hot
           and cold balances are not combined: the cold reserve is never loaded into this
@@ -109,7 +109,7 @@ export function Overview({
         <p className="muted">{translate("runtime_notice")}</p>
       </section>
       <section className="panel" aria-labelledby="capabilities-heading">
-        <h2 id="capabilities-heading">Capabilities</h2>
+        <h2 id="capabilities-heading">{translate("capabilities_heading")}</h2>
         <CapabilityList capabilities={capabilities} />
       </section>
     </>

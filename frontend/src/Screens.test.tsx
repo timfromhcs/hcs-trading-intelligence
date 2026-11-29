@@ -70,6 +70,20 @@ describe("Overview capability labels", () => {
     expect(screen.getByText("Live-Aufträge")).toBeInTheDocument();
     expect(screen.getByText("MCP")).toBeInTheDocument();
   });
+
+  it("shows German panel headings when the locale is de", () => {
+    render(
+      <LocaleContext.Provider value="de">
+        <Overview status={status} capabilities={capabilities} />
+      </LocaleContext.Provider>,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Eigenkapital und Drawdown" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Fähigkeiten" }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("Settings translation coverage", () => {

@@ -69,6 +69,8 @@ export const labels = {
   capability_live_orders: { en: "Live orders", de: "Live-Aufträge" },
   capability_mcp: { en: "MCP", de: "MCP" },
   capability_wallet_snapshots: { en: "Wallet snapshots", de: "Wallet-Snapshots" },
+  equity_heading: { en: "Equity and drawdown", de: "Eigenkapital und Drawdown" },
+  capabilities_heading: { en: "Capabilities", de: "Fähigkeiten" },
 } as const;
 
 export type LabelKey = keyof typeof labels;

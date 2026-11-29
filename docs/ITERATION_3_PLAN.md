@@ -89,8 +89,9 @@ runs gates and merges. No agent merges its own PR.
   banner; reviewed, all gates green, merged into `main`.
 - PR #3 (TypeScript 7) remains blocked by failing verify jobs and is commented
   as such; no typecheck gate was weakened.
-- Active assignment: issue #37 asks the second agent for German stale-banner
-  strings plus one locale test, scoped to DataSources/i18n/tests only.
+- PR #39 (second agent) localized the stale-market banner; reviewed and merged.
+- Active assignment: issue #37 now asks the second agent to translate the
+  remaining Overview status labels, scoped to Screens/i18n/tests only.
 - Open PRs are checked every loop pass; nothing merges on a red gate.
 
 ## Blocked (owner: operator, unchanged)

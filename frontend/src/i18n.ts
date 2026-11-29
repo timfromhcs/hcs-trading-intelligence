@@ -62,6 +62,13 @@ export const labels = {
     en: "Informational only. Browser capabilities never authorize an order or change a risk limit.",
     de: "Nur informativ. Browser-Fähigkeiten autorisieren niemals einen Auftrag oder ändern ein Risikolimit.",
   },
+  capability_api: { en: "Local API", de: "Lokale API" },
+  capability_market_data: { en: "Market data", de: "Marktdaten" },
+  capability_portfolio: { en: "Paper portfolio", de: "Papier-Portfolio" },
+  capability_paper_orders: { en: "Paper orders", de: "Papier-Aufträge" },
+  capability_live_orders: { en: "Live orders", de: "Live-Aufträge" },
+  capability_mcp: { en: "MCP", de: "MCP" },
+  capability_wallet_snapshots: { en: "Wallet snapshots", de: "Wallet-Snapshots" },
 } as const;
 
 export type LabelKey = keyof typeof labels;

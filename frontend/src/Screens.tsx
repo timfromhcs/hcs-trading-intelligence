@@ -2,19 +2,19 @@ import { useEffect, useState } from "react";
 import { getJson, requestSignal, type Capabilities, type SystemStatus } from "./api";
 import { AuditLog } from "./AuditLog";
 import { detectRuntimeCapabilities } from "./capabilities";
-import { useT } from "./i18n";
+import { useT, type LabelKey } from "./i18n";
 import { DataSources } from "./DataSources";
 import { MarketQuote } from "./MarketQuote";
 import { ResearchRuns } from "./ResearchRuns";
 
-export const capabilityLabels: Record<keyof Capabilities, string> = {
-  api: "Local API",
-  market_data: "Market data",
-  portfolio: "Paper portfolio",
-  paper_orders: "Paper orders",
-  live_orders: "Live orders",
-  mcp: "MCP",
-  wallet_snapshots: "Wallet snapshots",
+export const capabilityLabels: Record<keyof Capabilities, LabelKey> = {
+  api: "capability_api",
+  market_data: "capability_market_data",
+  portfolio: "capability_portfolio",
+  paper_orders: "capability_paper_orders",
+  live_orders: "capability_live_orders",
+  mcp: "capability_mcp",
+  wallet_snapshots: "capability_wallet_snapshots",
 };
 
 function useLocal<T>(path: string): { state: "loading" | "unavailable" } | { state: "ready"; data: T } {
@@ -49,7 +49,7 @@ export function CapabilityList({ capabilities }: { capabilities: Capabilities })
         .filter((name) => capabilities[name] !== undefined)
         .map((name) => (
           <div key={name}>
-            <dt>{capabilityLabels[name]}</dt>
+            <dt>{translate(capabilityLabels[name])}</dt>
             <dd className={capabilities[name] ? "available" : "muted"}>
               {capabilities[name] ? translate("available") : translate("unavailable")}
             </dd>

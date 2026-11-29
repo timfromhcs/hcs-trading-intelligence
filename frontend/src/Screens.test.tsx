@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { Capabilities, SystemStatus } from "./api";
-import { Overview } from "./Screens";
+import { LocaleContext } from "./i18n";
+import { Overview, Settings } from "./Screens";
+import { stubFetch } from "./test-utils";
 
 const status: SystemStatus = {
   mode: "PAPER",
@@ -31,5 +33,26 @@ describe("Overview browser runtime", () => {
     expect(
       screen.getByText(/never authorize an order/i),
     ).toBeInTheDocument();
+  });
+});
+
+describe("Settings translation coverage", () => {
+  it("states in German that only navigation and status labels are translated", async () => {
+    stubFetch({
+      "/api/v1/system/config": {
+        host: "127.0.0.1",
+        port: 8787,
+        default_mode: "PAPER",
+      },
+    });
+    render(
+      <LocaleContext.Provider value="de">
+        <Settings />
+      </LocaleContext.Provider>,
+    );
+    expect(
+      await screen.findByText(/Nur Navigation und Statuslabels sind übersetzt/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Berichte bleiben auf Englisch/)).toBeInTheDocument();
   });
 });

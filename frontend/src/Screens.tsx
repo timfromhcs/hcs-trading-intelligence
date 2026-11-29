@@ -216,6 +216,7 @@ export function Settings() {
         are managed through local configuration and are not exposed by the service. Secrets
         are never shown in this interface.
       </Unavailable>
+      <p className="muted">{translate("limited_de")}</p>
     </section>
     </>
   );

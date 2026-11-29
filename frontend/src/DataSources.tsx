@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getJson, requestSignal } from "./api";
+import { useT } from "./i18n";
 
 type Quality = "FRESH" | "DEGRADED" | "STALE" | "MISSING" | "INVALID";
 
@@ -52,6 +53,7 @@ function describe(source: SourceStatus): string {
 }
 
 export function DataSources() {
+  const translate = useT();
   const [data, setData] = useState<DataSourcesBody | null>(null);
   const [error, setError] = useState(false);
   const blocked = data === null ? [] : blockingSources(data.sources);
@@ -100,8 +102,8 @@ export function DataSources() {
       </div>
       {!error && blocked.length > 0 && (
         <p role="alert" className="quote-warning">
-          Market data is stale or invalid. New orders are blocked until fresh data returns.
-          Affected sources: {blocked.join(", ")}.
+          {translate("stale_market_banner")} {translate("stale_market_sources")}{" "}
+          {blocked.join(", ")}.
         </p>
       )}
       {!error && data !== null && (

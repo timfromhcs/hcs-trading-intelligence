@@ -55,6 +55,17 @@ describe("App", () => {
     expect(screen.getByText("Bind-Adresse")).toBeInTheDocument();
   });
 
+  it("shows German Overview system-status labels when the locale is de", async () => {
+    window.localStorage.setItem("hcs.locale", "de");
+    stubFetch(routes);
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: "Systemstatus" })).toBeInTheDocument();
+    expect(screen.getByText("Externes Netzwerk")).toBeInTheDocument();
+    expect(screen.getByText("Aktiviert")).toBeInTheDocument();
+    expect(screen.getByText("Ausführung")).toBeInTheDocument();
+    expect(screen.getAllByText("Verfügbar").length).toBeGreaterThan(0);
+  });
+
   it("keeps the header while navigating between screens", async () => {
     stubFetch(routes);
     const user = userEvent.setup();

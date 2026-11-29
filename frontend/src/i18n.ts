@@ -51,6 +51,12 @@ export const labels = {
     en: "Affected sources:",
     de: "Betroffene Quellen:",
   },
+  system_status: { en: "System status", de: "Systemstatus" },
+  external_network: { en: "External network", de: "Externes Netzwerk" },
+  enabled: { en: "Enabled", de: "Aktiviert" },
+  disabled: { en: "Disabled", de: "Deaktiviert" },
+  available: { en: "Available", de: "Verfügbar" },
+  unavailable: { en: "Unavailable", de: "Nicht verfügbar" },
 } as const;
 
 export type LabelKey = keyof typeof labels;

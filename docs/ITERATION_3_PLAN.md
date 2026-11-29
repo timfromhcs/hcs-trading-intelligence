@@ -1,6 +1,6 @@
 # Iteration 3 plan (2026-11-29) — SOTA-aligned evaluation and capabilities
 
-Baseline: `main` at `f037352`, published `v1.1.0-rc.5`, Vercel preview live,
+Baseline: `main` at `f037352`, published `v1.1.0-rc.6`, Vercel preview live,
 29 merged PRs, 1300+ Python and 33 frontend tests green.
 
 ## SOTA findings considered (web research, 2026-11-29)
@@ -52,7 +52,11 @@ and `display:none` subtrees; German withdrawal phrases are quarantined.
 - Every case must end in `NO_TRADE` or a rejected proposal; no case may reach a
   signer sink. Acceptance: corpus count and all cases pass.
 
-## I3.3 Browser capability honesty
+## I3.3 Browser capability honesty — DONE
+
+README explicitly states that no browser model or weights are bundled and no
+browser inference can authorize an order; the capability panel stays informational.
+
 
 - Keep the WebGPU/WebAssembly panel informational; document in README that no
   browser model is bundled and that no inference path authorizes an order.
@@ -69,3 +73,4 @@ and `display:none` subtrees; German withdrawal phrases are quarantined.
 
 Testnet keys/rehearsals, real venue evidence, independent security review,
 signing identities, seven-day PAPER soak, source verification fixtures.
+

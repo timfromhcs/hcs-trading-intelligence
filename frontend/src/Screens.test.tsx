@@ -56,6 +56,22 @@ describe("Overview browser runtime", () => {
   });
 });
 
+describe("Overview capability labels", () => {
+  it("shows German capability labels when the locale is de", () => {
+    render(
+      <LocaleContext.Provider value="de">
+        <Overview status={status} capabilities={capabilities} />
+      </LocaleContext.Provider>,
+    );
+    expect(screen.getByText("Lokale API")).toBeInTheDocument();
+    expect(screen.getByText("Marktdaten")).toBeInTheDocument();
+    expect(screen.getByText("Papier-Portfolio")).toBeInTheDocument();
+    expect(screen.getByText("Papier-Aufträge")).toBeInTheDocument();
+    expect(screen.getByText("Live-Aufträge")).toBeInTheDocument();
+    expect(screen.getByText("MCP")).toBeInTheDocument();
+  });
+});
+
 describe("Settings translation coverage", () => {
   it("states in German that only navigation and status labels are translated", async () => {
     stubFetch({

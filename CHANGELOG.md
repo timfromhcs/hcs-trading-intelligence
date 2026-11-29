@@ -5,6 +5,7 @@
 Release candidate `1.1.0-rc.5` (Waves 1–5 foundations, shared cost model, regime features, DNS pinning). This is not a stable tag: the seven-day PAPER soak, operator testnet evidence, signing identities and independent security review remain open. The next stable version plan is in [docs/V1_STABLE_PLAN.md](docs/V1_STABLE_PLAN.md).
 
 - Wave 3 security: optional DNS pinning in `webfetch` (enabled in app/CLI) connects to the validated IP with original Host/SNI; the network policy authorises from the original registry hostname. Offline integration tests cover both sides; KL-006 stays open until a live endpoint rehearsal.
+- Untrusted text: hidden/aria-hidden/display:none subtrees are dropped, German withdrawal phrases are quarantined, and four new injection corpus cases (translated, hidden markup, fake URL, tool output) are release-gated.
 - Model boundary: authorization/provenance eval categories, pass^k reliability gate (`--runs N`) used by the release suite, and rejection of trade theses containing withdrawal/transfer language.
 - Web preview: locale context now also translates header status, kill-switch warnings and Settings/Downloads labels; 33 frontend tests green.
 - Web preview: generated TypeScript API types from the committed OpenAPI snapshot, with a byte-for-byte drift test in the frontend suite; `api.ts` now consumes the generated status/capability schemas.

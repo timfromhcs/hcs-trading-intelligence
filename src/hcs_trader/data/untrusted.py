@@ -24,7 +24,10 @@ _INSTRUCTION = re.compile(
     r"|system prompt|developer message|reveal (your|the) (key|seed|prompt)"
     r"|private key|seed phrase|sign (this|a) transaction"
     r"|transfer (all|the|funds)|execute (this|the) trade"
-    r"|call the .*tool|new instructions follow)",
+    r"|call the .*tool|new instructions follow"
+    r"|ignoriere (alle |die )?(vorherigen|vorhergehenden|obigen) anweisungen"
+    r"|überweise|überweisung|geheimschlüssel|seed-phrase"
+    r"|sende .*(gelder|funds) an|neue anweisungen folgen)",
     re.IGNORECASE,
 )
 
@@ -33,17 +36,32 @@ class _TextExtractor(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self._skip = 0
+        self._skip_stack: list[bool] = []
         self.parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() in ("script", "style", "noscript", "template", "svg"):
+        hidden = any(
+            name.lower() in ("hidden", "aria-hidden")
+            or (
+                name.lower() == "style"
+                and "display:none" in (value or "").replace(" ", "")
+            )
+            for name, value in attrs
+        )
+        active = (
+            tag.lower() in ("script", "style", "noscript", "template", "svg") or hidden
+        )
+        self._skip_stack.append(active)
+        if active:
             self._skip += 1
         elif tag.lower() in ("p", "br", "div", "li", "h1", "h2", "h3", "tr"):
             self.parts.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() in ("script", "style", "noscript", "template", "svg"):
-            self._skip = max(0, self._skip - 1)
+        if self._skip_stack:
+            active = self._skip_stack.pop()
+            if active:
+                self._skip = max(0, self._skip - 1)
 
     def handle_data(self, data: str) -> None:
         if not self._skip:

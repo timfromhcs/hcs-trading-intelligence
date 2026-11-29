@@ -1,6 +1,6 @@
 # Iteration 2 plan (2026-11-29)
 
-Baseline: `main` at `fbae1b4`, published `v1.1.0-rc.4`, Vercel static preview live.
+Baseline: `main` at `fbae1b4`, published `v1.1.0-rc.5`, Vercel static preview live.
 This plan is the next autonomous work order. It extends
 [the stable-release plan](V1_STABLE_PLAN.md); it does not weaken any gate.
 
@@ -61,3 +61,4 @@ rendered labels.
 - Operator evidence: testnet rehearsals, real venue credentials, independent
   security review, signing identities, seven-day PAPER soak.
 - Source verification records and fixtures for disabled data sources.
+

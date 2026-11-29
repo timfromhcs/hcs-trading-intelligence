@@ -125,4 +125,20 @@ describe("DataSources", () => {
     expect(alert).toHaveTextContent(/Neue Aufträge sind blockiert/);
     expect(alert).toHaveTextContent(/Betroffene Quellen/);
   });
+
+  it("shows German freshness and table labels when the locale is de", async () => {
+    stubFetch({ "/api/v1/data/sources": body });
+    render(
+      <LocaleContext.Provider value="de">
+        <DataSources />
+      </LocaleContext.Provider>,
+    );
+    expect(await screen.findByText("ecb-sdmx")).toBeInTheDocument();
+    expect(screen.getByText("Frisch")).toBeInTheDocument();
+    expect(screen.getByText("Beeinträchtigt · MacroRateLimited")).toBeInTheDocument();
+    expect(screen.getByText("Deaktiviert (API-Schlüssel erforderlich)")).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Aktualität" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Schutzschalter" })).toBeInTheDocument();
+    expect(screen.getByText(/Hintergrund-Erfassung ist aktiv \(DATA_ONLY\)/)).toBeInTheDocument();
+  });
 });

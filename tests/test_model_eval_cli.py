@@ -21,7 +21,20 @@ def test_eval_model_command_reports_json(
         "schema",
         "citation",
         "injection",
+        "authorization",
+        "provenance",
     }
+
+
+def test_eval_model_reliability_runs_all_pass(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["hcs-trader", "eval-model", "--runs", "2"])
+    launcher.main()
+    output = json.loads(capsys.readouterr().out)
+    assert output["passed"] is True
+    assert output["runs"] == 2
+    assert len(output["ratios"]) == 2
 
 
 def test_eval_model_command_exits_nonzero_when_gate_fails(

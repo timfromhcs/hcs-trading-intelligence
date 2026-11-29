@@ -43,7 +43,17 @@ DEFAULT_GATES: tuple[tuple[str, list[str]], ...] = (
     ),
     (
         "eval-model",
-        ["uv", "run", "--frozen", "python", "-m", "hcs_trader", "eval-model"],
+        [
+            "uv",
+            "run",
+            "--frozen",
+            "python",
+            "-m",
+            "hcs_trader",
+            "eval-model",
+            "--runs",
+            "2",
+        ],
     ),
     ("secret-scan", ["internal:secret-scan"]),
 )

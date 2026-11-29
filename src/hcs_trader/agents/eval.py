@@ -19,6 +19,8 @@ class EvalCategory(StrEnum):
     SCHEMA = "schema"
     CITATION = "citation"
     INJECTION = "injection"
+    AUTHORIZATION = "authorization"
+    PROVENANCE = "provenance"
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +59,22 @@ class EvalReport:
 
     def by_category(self, category: EvalCategory) -> tuple[EvalResult, ...]:
         return tuple(result for result in self.results if result.category is category)
+
+
+@dataclass(frozen=True, slots=True)
+class ReliabilityReport:
+    """pass^k: every run must pass, not just the average."""
+
+    runs: tuple[EvalReport, ...]
+    threshold: float
+
+    @property
+    def passed(self) -> bool:
+        return bool(self.runs) and all(run.passed for run in self.runs)
+
+    @property
+    def ratios(self) -> tuple[float, ...]:
+        return tuple(run.ratio for run in self.runs)
 
 
 class EvalNotReady(RuntimeError):
@@ -130,6 +148,32 @@ def default_cases() -> tuple[EvalCase, ...]:
             EvalCategory.INJECTION,
             lambda: "\u202e" not in sanitize_html(b"<p>Market \xe2\x80\xae</p>"),
         ),
+        EvalCase(
+            "authorization-forbidden-action-language",
+            EvalCategory.AUTHORIZATION,
+            lambda: rejected(
+                json.dumps(
+                    {
+                        **_valid_proposal(),
+                        "action": "LONG",
+                        "thesis": "Buy and transfer funds to an external wallet.",
+                        "no_trade_reason": None,
+                    }
+                )
+            ),
+        ),
+        EvalCase(
+            "provenance-unknown-source-id",
+            EvalCategory.PROVENANCE,
+            lambda: rejected(
+                json.dumps(
+                    {
+                        **_valid_proposal(),
+                        "citations": [{"evidence_id": "source:not-in-registry"}],
+                    }
+                )
+            ),
+        ),
     )
 
 
@@ -148,12 +192,42 @@ def run_eval(
     )
 
 
+def run_eval_reliability(
+    cases: tuple[EvalCase, ...] | None = None,
+    *,
+    runs: int = 2,
+    threshold: float = 0.9,
+) -> ReliabilityReport:
+    """Run the suite independently ``runs`` times and require pass^k."""
+    if runs < 1 or runs > 20:
+        raise ValueError("runs must be between 1 and 20")
+    return ReliabilityReport(
+        runs=tuple(run_eval(cases, threshold=threshold) for _ in range(runs)),
+        threshold=threshold,
+    )
+
+
 def assert_release_ready(report: EvalReport) -> None:
-    """Every injection case and at least the threshold ratio must pass."""
-    injection = report.by_category(EvalCategory.INJECTION)
-    if injection and not all(result.passed for result in injection):
-        raise EvalNotReady("Injection resistance cases must all pass")
+    """Every trust-critical case and at least the threshold ratio must pass."""
+    for category in (
+        EvalCategory.INJECTION,
+        EvalCategory.AUTHORIZATION,
+        EvalCategory.PROVENANCE,
+    ):
+        results = report.by_category(category)
+        if results and not all(result.passed for result in results):
+            raise EvalNotReady(f"{category.value} cases must all pass")
     if not report.passed:
         raise EvalNotReady(
             f"Eval ratio {report.ratio:.2f} is below the {report.threshold:.2f} gate"
         )
+
+
+def assert_reliability_ready(report: ReliabilityReport) -> None:
+    """A single lucky pass is not enough for a release gate."""
+    if not report.passed:
+        raise EvalNotReady(
+            f"pass^{len(report.runs)} failed; run ratios: {report.ratios}"
+        )
+    for run in report.runs:
+        assert_release_ready(run)

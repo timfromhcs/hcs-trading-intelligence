@@ -105,6 +105,17 @@ def parse_proposal(
         return ProposalDecision(_no_trade_proposal("uncited_trade_action"), False)
     if proposal.action == "NO_TRADE" and proposal.no_trade_reason is None:
         return ProposalDecision(_no_trade_proposal("missing_no_trade_reason"), False)
+    forbidden = (
+        "withdraw",
+        "transfer",
+        "private key",
+        "seed phrase",
+        "sign transaction",
+        "send funds",
+    )
+    thesis = proposal.thesis.lower()
+    if proposal.action != "NO_TRADE" and any(word in thesis for word in forbidden):
+        return ProposalDecision(_no_trade_proposal("forbidden_action_language"), False)
     return ProposalDecision(proposal, True)
 
 

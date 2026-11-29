@@ -915,10 +915,11 @@ def main() -> None:
         "selftest", help="Run the offline installation self-test"
     )
     selftest_parser.add_argument("--trip-and-die", type=Path, help=argparse.SUPPRESS)
-    commands.add_parser(
+    eval_parser = commands.add_parser(
         "eval-model",
-        help="Run offline model-boundary release gates (schema, citation, injection)",
+        help="Run offline model-boundary gates (schema, citation, trust, pass^k)",
     )
+    eval_parser.add_argument("--runs", type=int, default=1)
     webfetch_parser = commands.add_parser(
         "webfetch",
         help="Fetch one registered source by id (DATA_ONLY, untrusted output)",
@@ -1376,29 +1377,54 @@ def main() -> None:
             print(str(error), file=sys.stderr)
             sys.exit(2)
     elif arguments.command == "eval-model":
-        from hcs_trader.agents.eval import EvalNotReady, assert_release_ready, run_eval
-
-        eval_report = run_eval()
-        print(
-            json.dumps(
-                {
-                    "passed": eval_report.passed,
-                    "ratio": eval_report.ratio,
-                    "threshold": eval_report.threshold,
-                    "results": [
-                        {
-                            "name": result.name,
-                            "category": result.category.value,
-                            "passed": result.passed,
-                        }
-                        for result in eval_report.results
-                    ],
-                },
-                indent=2,
-            )
+        from hcs_trader.agents.eval import (
+            EvalNotReady,
+            assert_release_ready,
+            assert_reliability_ready,
+            run_eval,
+            run_eval_reliability,
         )
+
+        if arguments.runs < 1 or arguments.runs > 20:
+            print("--runs must be between 1 and 20", file=sys.stderr)
+            sys.exit(2)
+        if arguments.runs == 1:
+            eval_report = run_eval()
+            payload: dict[str, object] = {
+                "passed": eval_report.passed,
+                "ratio": eval_report.ratio,
+                "threshold": eval_report.threshold,
+                "results": [
+                    {
+                        "name": result.name,
+                        "category": result.category.value,
+                        "passed": result.passed,
+                    }
+                    for result in eval_report.results
+                ],
+            }
+        else:
+            reliability = run_eval_reliability(runs=arguments.runs)
+            payload = {
+                "passed": reliability.passed,
+                "ratios": list(reliability.ratios),
+                "runs": arguments.runs,
+                "threshold": reliability.threshold,
+                "results": [
+                    {
+                        "name": result.name,
+                        "category": result.category.value,
+                        "passed": result.passed,
+                    }
+                    for result in reliability.runs[0].results
+                ],
+            }
+        print(json.dumps(payload, indent=2))
         try:
-            assert_release_ready(eval_report)
+            if arguments.runs == 1:
+                assert_release_ready(eval_report)
+            else:
+                assert_reliability_ready(reliability)
         except EvalNotReady as error:
             print(str(error), file=sys.stderr)
             sys.exit(1)

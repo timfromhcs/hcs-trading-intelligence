@@ -1,5 +1,7 @@
 /** Minimal, explicit en/de labels. Untranslated strings stay in English. */
 
+import { createContext, useCallback, useContext } from "react";
+
 export type Locale = "en" | "de";
 
 const STORAGE_KEY = "hcs.locale";
@@ -24,6 +26,19 @@ export const labels = {
   language: { en: "Language", de: "Sprache" },
   downloads: { en: "Downloads", de: "Downloads" },
   audit_json: { en: "Download audit events (JSON)", de: "Audit-Ereignisse herunterladen (JSON)" },
+  bind_address: { en: "Bind address", de: "Bind-Adresse" },
+  port: { en: "Port", de: "Port" },
+  default_mode: { en: "Default mode", de: "Standardmodus" },
+  network: { en: "Network", de: "Netzwerk" },
+  execution: { en: "Execution", de: "Ausführung" },
+  kill_switch: {
+    en: "Kill switch: pause all execution",
+    de: "Not-Aus: gesamte Ausführung pausieren",
+  },
+  unavailable_service: {
+    en: "Local service unavailable. Displayed state may be outdated; do not assume execution is paused or clear.",
+    de: "Lokaler Dienst nicht erreichbar. Angezeigter Zustand kann veraltet sein; von einer pausierten oder freigegebenen Ausführung ausgehen ist unzulässig.",
+  },
   limited_de: {
     en: "Only navigation and status labels are translated. Reports stay in English.",
     de: "Nur Navigation und Statuslabels sind übersetzt. Berichte bleiben auf Englisch.",
@@ -52,4 +67,11 @@ export function saveLocale(locale: Locale): void {
   } catch {
     // Ignore storage failures; the language still applies for this session.
   }
+}
+
+export const LocaleContext = createContext<Locale>("en");
+
+export function useT(): (key: LabelKey) => string {
+  const locale = useContext(LocaleContext);
+  return useCallback((key: LabelKey) => t(locale, key), [locale]);
 }

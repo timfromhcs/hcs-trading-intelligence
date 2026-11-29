@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getJson, requestSignal, type Capabilities, type SystemStatus } from "./api";
 import { AuditLog } from "./AuditLog";
 import { detectRuntimeCapabilities } from "./capabilities";
+import { useT } from "./i18n";
 import { DataSources } from "./DataSources";
 import { MarketQuote } from "./MarketQuote";
 import { ResearchRuns } from "./ResearchRuns";
@@ -179,29 +180,30 @@ export function ApiMcp({ capabilities }: { capabilities: Capabilities | null }) 
 }
 
 export function Settings() {
+  const translate = useT();
   const config = useLocal<{ host: string; port: number; default_mode: string }>(
     "/api/v1/system/config",
   );
   return (
     <>
     <section className="panel" aria-labelledby="settings-heading">
-      <h2 id="settings-heading">Settings</h2>
+      <h2 id="settings-heading">{translate("settings")}</h2>
       <div role="status">
         {config.state === "loading" && <p>Loading configuration…</p>}
         {config.state === "unavailable" && <p className="quote-warning">Configuration unavailable.</p>}
       </div>
       {config.state === "ready" && (
         <dl className="status-grid">
-          <div><dt>Bind address</dt><dd>{config.data.host}</dd></div>
-          <div><dt>Port</dt><dd>{config.data.port}</dd></div>
-          <div><dt>Default mode</dt><dd>{config.data.default_mode}</dd></div>
+          <div><dt>{translate("bind_address")}</dt><dd>{config.data.host}</dd></div>
+          <div><dt>{translate("port")}</dt><dd>{config.data.port}</dd></div>
+          <div><dt>{translate("default_mode")}</dt><dd>{config.data.default_mode}</dd></div>
         </dl>
       )}
       <section className="panel" aria-labelledby="downloads-heading">
-        <h2 id="downloads-heading">Downloads</h2>
+        <h2 id="downloads-heading">{translate("downloads")}</h2>
         <p>
           <a href="/api/v1/export/audit" download="hcs-audit.json">
-            Download audit events (JSON)
+            {translate("audit_json")}
           </a>
         </p>
         <p className="muted">

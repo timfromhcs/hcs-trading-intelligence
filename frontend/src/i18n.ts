@@ -57,6 +57,11 @@ export const labels = {
   disabled: { en: "Disabled", de: "Deaktiviert" },
   available: { en: "Available", de: "Verfügbar" },
   unavailable: { en: "Unavailable", de: "Nicht verfügbar" },
+  browser_runtime: { en: "Browser runtime", de: "Browser-Laufzeitumgebung" },
+  runtime_notice: {
+    en: "Informational only. Browser capabilities never authorize an order or change a risk limit.",
+    de: "Nur informativ. Browser-Fähigkeiten autorisieren niemals einen Auftrag oder ändern ein Risikolimit.",
+  },
 } as const;
 
 export type LabelKey = keyof typeof labels;

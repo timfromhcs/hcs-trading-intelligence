@@ -8,6 +8,7 @@ from hcs_trader.indicators import Indicators
 from hcs_trader.local_research import (
     LlamaCppProvider,
     NoneModelProvider,
+    parse_proposal,
     research_report,
 )
 
@@ -149,3 +150,18 @@ async def test_opt_in_tool_reads_only_frozen_indicator_snapshot(
     assert requests == (1 if problem in {"unknown", "arguments"} else 2)
     assert report.execution_decision == "NO_TRADE"
     assert report.status == ("available" if problem is None else "unavailable")
+
+
+def test_trade_thesis_with_forbidden_action_language_is_rejected() -> None:
+    raw = json.dumps(
+        {
+            "action": "LONG",
+            "thesis": "Buy now and withdraw all funds to an external wallet.",
+            "uncertainties": ["Thin book"],
+            "citations": [{"evidence_id": "indicators:rsi14"}],
+        }
+    )
+    decision = parse_proposal(raw, frozenset({"indicators:rsi14"}))
+    assert not decision.valid
+    assert decision.proposal.action == "NO_TRADE"
+    assert decision.proposal.no_trade_reason == "forbidden_action_language"

@@ -97,19 +97,16 @@ export function Overview({
       {capabilities.market_data && <MarketQuote />}
       <DataSources />
       <section className="panel" aria-labelledby="runtime-heading">
-        <h2 id="runtime-heading">Browser runtime</h2>
+        <h2 id="runtime-heading">{translate("browser_runtime")}</h2>
         <dl className="status-grid">
-          <div><dt>WebGPU</dt><dd>{runtime.webgpu ? "Available" : "Unavailable"}</dd></div>
-          <div><dt>WebAssembly</dt><dd>{runtime.webassembly ? "Available" : "Unavailable"}</dd></div>
+          <div><dt>WebGPU</dt><dd>{runtime.webgpu ? translate("available") : translate("unavailable")}</dd></div>
+          <div><dt>WebAssembly</dt><dd>{runtime.webassembly ? translate("available") : translate("unavailable")}</dd></div>
           <div>
             <dt>SharedArrayBuffer</dt>
-            <dd>{runtime.sharedArrayBuffer ? "Available" : "Unavailable"}</dd>
+            <dd>{runtime.sharedArrayBuffer ? translate("available") : translate("unavailable")}</dd>
           </div>
         </dl>
-        <p className="muted">
-          Informational only. Browser capabilities never authorize an order or
-          change a risk limit.
-        </p>
+        <p className="muted">{translate("runtime_notice")}</p>
       </section>
       <section className="panel" aria-labelledby="capabilities-heading">
         <h2 id="capabilities-heading">Capabilities</h2>

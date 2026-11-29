@@ -34,6 +34,26 @@ describe("Overview browser runtime", () => {
       screen.getByText(/never authorize an order/i),
     ).toBeInTheDocument();
   });
+
+  it("shows German browser runtime labels when the locale is de", () => {
+    vi.stubGlobal("navigator", { gpu: {} });
+    vi.stubGlobal("WebAssembly", { validate: () => true });
+    render(
+      <LocaleContext.Provider value="de">
+        <Overview status={status} capabilities={capabilities} />
+      </LocaleContext.Provider>,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Browser-Laufzeitumgebung" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("WebGPU")).toBeInTheDocument();
+    expect(screen.getByText("WebAssembly")).toBeInTheDocument();
+    expect(screen.getByText("SharedArrayBuffer")).toBeInTheDocument();
+    expect(screen.getByText(/Nur informativ/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/autorisieren niemals einen Auftrag/),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("Settings translation coverage", () => {

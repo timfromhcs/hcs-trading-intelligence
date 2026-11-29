@@ -30,6 +30,20 @@ const labels: Record<Quality, string> = {
   INVALID: "Invalid",
 };
 
+/** Market data in these states cannot authorize new orders (AGENTS.md 4.2/7.1). */
+const orderBlockingQuality = new Set<Quality>(["STALE", "MISSING", "INVALID"]);
+
+function blockingSources(sources: SourceStatus[]): string[] {
+  return sources
+    .filter(
+      (s) =>
+        s.enabled &&
+        s.kind === "market" &&
+        (orderBlockingQuality.has(s.quality) || s.breaker_state === "OPEN"),
+    )
+    .map((s) => s.source_id);
+}
+
 function describe(source: SourceStatus): string {
   if (!source.enabled) {
     return source.requires_api_key ? "Disabled (API key required)" : "Disabled";
@@ -40,6 +54,7 @@ function describe(source: SourceStatus): string {
 export function DataSources() {
   const [data, setData] = useState<DataSourcesBody | null>(null);
   const [error, setError] = useState(false);
+  const blocked = data === null ? [] : blockingSources(data.sources);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -83,6 +98,12 @@ export function DataSources() {
           </p>
         )}
       </div>
+      {!error && blocked.length > 0 && (
+        <p role="alert" className="quote-warning">
+          Market data is stale or invalid. New orders are blocked until fresh data returns.
+          Affected sources: {blocked.join(", ")}.
+        </p>
+      )}
       {!error && data !== null && (
         <table>
           <thead>

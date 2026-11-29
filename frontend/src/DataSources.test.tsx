@@ -65,4 +65,44 @@ describe("DataSources", () => {
     render(<DataSources />);
     expect(await screen.findByText("Source status unavailable.")).toBeInTheDocument();
   });
+
+  it("warns with the exact reason when an enabled market source is stale", async () => {
+    stubFetch({
+      "/api/v1/data/sources": {
+        ...body,
+        sources: [{ ...row, source_id: "kraken", kind: "market", quality: "STALE" }],
+      },
+    });
+    const { container } = render(<DataSources />);
+    expect(await screen.findByText("kraken")).toBeInTheDocument();
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(/market data is stale or invalid/i);
+    expect(alert).toHaveTextContent(/new orders are blocked/i);
+    expect(alert).toHaveTextContent("kraken");
+    expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it("does not warn about stale news or macro sources that do not gate orders", async () => {
+    stubFetch({
+      "/api/v1/data/sources": {
+        ...body,
+        sources: [{ ...row, source_id: "ecb-sdmx", kind: "macro", quality: "STALE" }],
+      },
+    });
+    render(<DataSources />);
+    expect(await screen.findByText("ecb-sdmx")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("clears the stale warning when market data is fresh again", async () => {
+    stubFetch({
+      "/api/v1/data/sources": {
+        ...body,
+        sources: [{ ...row, source_id: "kraken", kind: "market", quality: "FRESH" }],
+      },
+    });
+    render(<DataSources />);
+    expect(await screen.findByText("kraken")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
 });

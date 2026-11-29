@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getJson, requestSignal } from "./api";
-import { useT } from "./i18n";
+import { useT, type LabelKey } from "./i18n";
 
 type Quality = "FRESH" | "DEGRADED" | "STALE" | "MISSING" | "INVALID";
 
@@ -23,12 +23,12 @@ interface DataSourcesBody {
   sources: SourceStatus[];
 }
 
-const labels: Record<Quality, string> = {
-  FRESH: "Fresh",
-  DEGRADED: "Degraded",
-  STALE: "Stale",
-  MISSING: "No data yet",
-  INVALID: "Invalid",
+const labels: Record<Quality, LabelKey> = {
+  FRESH: "quality_fresh",
+  DEGRADED: "quality_degraded",
+  STALE: "quality_stale",
+  MISSING: "quality_missing",
+  INVALID: "quality_invalid",
 };
 
 /** Market data in these states cannot authorize new orders (AGENTS.md 4.2/7.1). */
@@ -45,11 +45,13 @@ function blockingSources(sources: SourceStatus[]): string[] {
     .map((s) => s.source_id);
 }
 
-function describe(source: SourceStatus): string {
+function describe(source: SourceStatus, translate: (key: LabelKey) => string): string {
   if (!source.enabled) {
-    return source.requires_api_key ? "Disabled (API key required)" : "Disabled";
+    return source.requires_api_key
+      ? translate("source_disabled_key")
+      : translate("source_disabled");
   }
-  return labels[source.quality];
+  return translate(labels[source.quality]);
 }
 
 export function DataSources() {
@@ -88,15 +90,15 @@ export function DataSources() {
 
   return (
     <section className="panel" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">Data sources</h2>
+      <h2 id="sources-heading">{translate("data_sources_heading")}</h2>
       <div role="status">
-        {error && <p className="quote-warning">Source status unavailable.</p>}
-        {!error && data === null && <p>Loading source status…</p>}
+        {error && <p className="quote-warning">{translate("source_unavailable")}</p>}
+        {!error && data === null && <p>{translate("source_loading")}</p>}
         {!error && data !== null && (
           <p className="muted">
             {data.ingestion_enabled
-              ? `Background ingestion is on (${data.ingestion_mode}).`
-              : "Background ingestion is off; sources update only when imported."}
+              ? `${translate("ingestion_on")} (${data.ingestion_mode}).`
+              : translate("ingestion_off")}
           </p>
         )}
       </div>
@@ -110,11 +112,11 @@ export function DataSources() {
         <table>
           <thead>
             <tr>
-              <th scope="col">Source</th>
-              <th scope="col">Freshness</th>
-              <th scope="col">Breaker</th>
-              <th scope="col">Retry in</th>
-              <th scope="col">Last success</th>
+              <th scope="col">{translate("source_column")}</th>
+              <th scope="col">{translate("freshness_column")}</th>
+              <th scope="col">{translate("breaker_column")}</th>
+              <th scope="col">{translate("retry_column")}</th>
+              <th scope="col">{translate("last_success_column")}</th>
             </tr>
           </thead>
           <tbody>
@@ -122,7 +124,7 @@ export function DataSources() {
               <tr key={s.source_id}>
                 <th scope="row">{s.source_id}</th>
                 <td className={s.quality === "FRESH" ? "available" : "quote-warning"}>
-                  {describe(s)}
+                  {describe(s, translate)}
                   {s.last_error && s.enabled && <> · {s.last_error}</>}
                 </td>
                 <td>{s.breaker_state}</td>

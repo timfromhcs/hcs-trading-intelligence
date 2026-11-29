@@ -69,6 +69,40 @@ export const labels = {
   capability_live_orders: { en: "Live orders", de: "Live-Aufträge" },
   capability_mcp: { en: "MCP", de: "MCP" },
   capability_wallet_snapshots: { en: "Wallet snapshots", de: "Wallet-Snapshots" },
+  equity_heading: { en: "Equity and drawdown", de: "Eigenkapital und Drawdown" },
+  capabilities_heading: { en: "Capabilities", de: "Fähigkeiten" },
+  data_sources_heading: { en: "Data sources", de: "Datenquellen" },
+  quality_fresh: { en: "Fresh", de: "Frisch" },
+  quality_degraded: { en: "Degraded", de: "Beeinträchtigt" },
+  quality_stale: { en: "Stale", de: "Veraltet" },
+  quality_missing: { en: "No data yet", de: "Noch keine Daten" },
+  quality_invalid: { en: "Invalid", de: "Ungültig" },
+  source_disabled: { en: "Disabled", de: "Deaktiviert" },
+  source_disabled_key: {
+    en: "Disabled (API key required)",
+    de: "Deaktiviert (API-Schlüssel erforderlich)",
+  },
+  source_column: { en: "Source", de: "Quelle" },
+  freshness_column: { en: "Freshness", de: "Aktualität" },
+  breaker_column: { en: "Breaker", de: "Schutzschalter" },
+  retry_column: { en: "Retry in", de: "Erneut in" },
+  last_success_column: { en: "Last success", de: "Letzter Erfolg" },
+  ingestion_on: {
+    en: "Background ingestion is on",
+    de: "Hintergrund-Erfassung ist aktiv",
+  },
+  ingestion_off: {
+    en: "Background ingestion is off; sources update only when imported.",
+    de: "Hintergrund-Erfassung ist inaktiv; Quellen werden nur bei Import aktualisiert.",
+  },
+  source_unavailable: {
+    en: "Source status unavailable.",
+    de: "Quellenstatus nicht verfügbar.",
+  },
+  source_loading: {
+    en: "Loading source status…",
+    de: "Quellenstatus wird geladen…",
+  },
 } as const;
 
 export type LabelKey = keyof typeof labels;

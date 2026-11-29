@@ -90,8 +90,10 @@ runs gates and merges. No agent merges its own PR.
 - PR #3 (TypeScript 7) remains blocked by failing verify jobs and is commented
   as such; no typecheck gate was weakened.
 - PR #39 (second agent) localized the stale-market banner; reviewed and merged.
-- Active assignment: issue #37 now asks the second agent to translate the
-  remaining Overview status labels, scoped to Screens/i18n/tests only.
+- PR #40 (second agent) localized the Overview system-status labels; reviewed
+  and merged.
+- Active assignment: issue #37 now asks the second agent to localize the
+  Browser runtime panel, scoped to Screens/i18n/tests only.
 - Open PRs are checked every loop pass; nothing merges on a red gate.
 
 ## Blocked (owner: operator, unchanged)

@@ -10,6 +10,7 @@
     "lint": "eslint src",
     "typecheck": "tsc",
     "build": "vite build --outDir ../src/hcs_trader/ui_assets --emptyOutDir",
+    "generate:api": "openapi-typescript ../tests/fixtures/openapi-snapshot.json -o src/api-types.ts",
     "test": "vitest run"
   },
   "dependencies": {
@@ -22,11 +23,13 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.12",
     "@types/jest-axe": "^3.5.9",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.15.0",
     "jest-axe": "^11.0.0",
     "jsdom": "^31.0.1",
+    "openapi-typescript": "^7.13.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.3.8",
@@ -38,6 +41,3 @@
     }
   }
 }
-
-
-

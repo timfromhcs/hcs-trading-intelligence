@@ -1,5 +1,7 @@
 /** Shared helpers for talking to the local REST API (UI boundary only). */
 
+import type { components } from "./api-types";
+
 export function requestSignal(controller: AbortController, timeoutMs = 5000): AbortSignal {
   const timeout = AbortSignal.timeout(timeoutMs);
   if (typeof AbortSignal.any === "function") {
@@ -23,23 +25,18 @@ export async function postJson<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-export type Mode = "OFFLINE" | "DATA_ONLY" | "PAPER" | "LIVE";
+export type Mode = components["schemas"]["SystemMode"];
 
-export interface SystemStatus {
-  mode: Mode;
-  execution_available: boolean;
-  network_enabled: boolean;
-}
+export type SystemStatus = Pick<
+  components["schemas"]["Status"],
+  "mode" | "execution_available" | "network_enabled"
+>;
 
-export interface Capabilities {
-  api: boolean;
-  market_data: boolean;
-  portfolio: boolean;
-  paper_orders: boolean;
-  live_orders: boolean;
-  mcp: boolean;
-  wallet_snapshots?: boolean;
-}
+/** The UI consumes a subset of the generated capabilities schema. */
+export type Capabilities = Pick<
+  components["schemas"]["SystemCapabilities"],
+  "api" | "market_data" | "portfolio" | "paper_orders" | "live_orders" | "mcp"
+> & { wallet_snapshots?: boolean };
 
 export interface RiskStatus {
   paused: boolean;
